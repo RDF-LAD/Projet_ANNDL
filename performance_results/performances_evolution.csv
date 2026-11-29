@@ -3,10 +3,10 @@ res_net0,res_net_pretrained,None,"0,7769", base parameters of main branch
 res_net_balanced,res_net_pretrained,data augmentation and balanced training dataset by repetitions and fine tunning, "0.8140", 7epochs tete + 34 epochs fine tunning
 res_net_balanced_2,res_net_balanced,augmentation (blur crop) + scheduler, "0.8563",16epoch tete + 23epochs fine tunning
 resNet_20epochs,res_net_pretrained,data augmentation + dropout (0.15) + early stopping, "0.8007", 20 epochs tete (early stopping didn't stop anything so it could probably be better with more epochs)
-resnet_30epochs,res_net_pretrained,data augmentation+early stopping AdamW with weight decay a bit better without wieght decay, "0.8243", early stopping stops at epoch 7
 resnet_adamw_20epochs,res_net_pretrained,"AdamW; learning rate=0.002; weight decay=0.01",0.8577,"20 epochs requested"
 resnet_aug, res_net_pretrained, augmentations + dropout (0.15) + scheduler, "0.8480", j'ai retiré l'équilibre des classes qui semble pas avoir grand impact
 resnet_aug1, resnet_aug, augmentations sans blur, "0.8459", le blur est peut etre une augmentation trop forte
 resnet_aug2, resnet_aug1, augmentation avec reflexion lors des rotations, "0.8524", au lieu de rendre noir une partie l'image on copie les pixels de manière symétrique
 resnet_cutmix, resnet_aug1, regularisation cutmix + smooth label, "0.8538", meme modele que resnet_aug1 mais cutmix (0.5 1)en plus et label smoothing (0.1)
 convenext_cutmix, resnet_cutmix, change resnet by cinvenext, "08638", tous les memes params mais avec convnext (en TTA il est a 8604 je vais le submit aussi)
+efficient_net, efficient_netV2, efficient net+fine tuning (weight decay 0.01, basic augmentation learning rate trasnfer learning 0.001 fine tuning lr 0.00001 no dropout), training 0.93 validation 0.87 test 0.86, ajouter les autres idée pour voir s'il s'améliore (je peux pas le refaire parceque on a pas de seed mais j'ai encore les poids)
